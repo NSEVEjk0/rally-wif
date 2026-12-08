@@ -81,6 +81,5 @@ The separate [operator launch guide](MAINNET.md) explains `/launch.html`, the ex
 
 `node scripts/create-operator-wallet.mjs` creates a dedicated local operator key and prints its public address. Reruns reuse the saved key; it remains in the ignored, private `.local/operator-wallet.json`. This command sends no transaction. ETH pays gas; WIF pays reservations and bonds. Two participants can reserve from their own wallets in a future session; the host cannot reserve in its own session.
 
-MIT. Built for the World Is Flat community during the hackathon.
+MIT. Built for the World Is Flat community.
 
-See [submission and demo preparation](SUBMISSION.md) for the required real transactions, recording and availability period.
