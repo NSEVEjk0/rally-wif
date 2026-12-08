@@ -71,13 +71,13 @@ npm run dev
 
 The workflow runs the contract tests, two 200-case fuzz campaigns, a real-WIF-bytecode fork lifecycle, domain checks, production build and desktop/mobile browser flows. Fork balances are changed only on an isolated local fork. They are not real mainnet activity.
 
-`test:browser-live` separately checks the public mainnet app, pinned runtime, recorded reservation/refund/repeat receipts and desktop/mobile layout. It records a captioned MP4 privately under `reports/submission/`, sends no transactions and mocks no responses. Publishing is a separate step so a check cannot overwrite the narrated public video. `npm run test:browser-live -- --playback-only --require-audio` verifies public video playback. Public recording verification is at [/demo/recording.json](https://rally-wif.vercel.app/demo/recording.json).
+`test:browser-live` separately checks the public mainnet app, pinned runtime, recorded reservation/refund/repeat receipts and desktop/mobile layout. It records a captioned MP4 privately under a reports directory, sends no transactions and mocks no responses. Publishing is a separate step so a check cannot overwrite the narrated public video. `npm run test:browser-live -- --playback-only --require-audio` verifies public video playback. Public recording verification is at [/demo/recording.json](https://rally-wif.vercel.app/demo/recording.json).
 
 The browser accepts the contract only from the committed `src/deployment.json`, checks its runtime hash before allowances, and requests an exact allowance for the price or bond. No arbitrary contract or token is accepted through the URL. Live transaction results link to actual receipts.
 
 The mainnet address, runtime hash, deployment block and actual transaction hash are recorded in `src/deployment.json`. Deployment and demo verification passed two confirmations, canonical blocks, exact calldata/code, fixed constants and the recorded wallet gas bounds. The settled WIF demonstration is recorded in `docs/mainnet-demo.json`; customer use would add evidence of demand.
 
-The separate [operator launch guide](MAINNET.md) explains `/launch.html`, the exact pinned compiler build, a zero-value creation transaction with an explicit gas cap, uncertain-submission recovery, and independent receipt verification. The operator page never changes the public deployment manifest itself.
+The separate [operator launch guide](MAINNET.md) explains `/launch.html`, the exact pinned compiler build, a zero-value creation transaction with an explicit gas cap, uncertain-transaction recovery, and independent receipt verification. The operator page never changes the public deployment manifest itself.
 
 `node scripts/create-operator-wallet.mjs` creates a dedicated local operator key and prints its public address. Reruns reuse the saved key; it remains in the ignored, private `.local/operator-wallet.json`. This command sends no transaction. ETH pays gas; WIF pays reservations and bonds. Two participants can reserve from their own wallets in a future session; the host cannot reserve in its own session.
 
